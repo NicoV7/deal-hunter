@@ -1,5 +1,6 @@
 import { drizzle } from "drizzle-orm/neon-http";
 import { neon } from "@neondatabase/serverless";
+import type { PgDatabase } from "drizzle-orm/pg-core";
 import * as schema from "./schema";
 
 // Core logic functions take a `db` argument so integration tests can inject a
@@ -18,5 +19,8 @@ export function getDb() {
   return cached;
 }
 
-export type DB = ReturnType<typeof createDb>;
+// Widened so the same core-logic functions accept either the Neon runtime handle
+// or the PGlite instance the integration tests inject.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type DB = PgDatabase<any, any, any>;
 export { schema };

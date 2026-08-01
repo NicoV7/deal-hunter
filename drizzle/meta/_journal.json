@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1785561101498,
+      "tag": "0000_outstanding_silver_samurai",
+      "breakpoints": true
+    }
+  ]
+}
